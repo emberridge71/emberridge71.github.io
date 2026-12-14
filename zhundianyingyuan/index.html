@@ -1,0 +1,872 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>准点影院_准点影院影讯排片_在线选座观影指南</title>
+<meta name="description" content="准点影院品牌官网，提供准点影院最新影讯、实时排片查询、在线选座攻略与观影服务介绍，另有会员权益、特色影厅与常见问题解答。">
+<meta name="keywords" content="准点影院,准点影院影讯,准点影院排片,在线选座,观影指南">
+<meta property="og:title" content="准点影院_准点影院影讯排片_在线选座观影指南">
+<meta property="og:description" content="准点影院提供最新影讯、排片查询、在线选座与会员权益，打造准时开场的舒适观影体验。">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#1f6f8b;
+  --brand-dark:#124a5e;
+  --brand-light:#3fa7c4;
+  --accent:#e8734a;
+  --accent-soft:#fbe6dd;
+  --ink:#16232b;
+  --ink-soft:#41525c;
+  --line:#dfe7eb;
+  --bg:#f4f8fa;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 8px 24px rgba(18,74,94,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover{color:var(--accent)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--brand-light);outline-offset:2px;border-radius:6px}
+::selection{background:var(--brand-light);color:#fff}
+.wrap{width:92%;max-width:1180px;margin:0 auto}
+
+/* Header */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.65rem 0}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.22rem;color:var(--brand-dark);letter-spacing:.02em}
+.logo .dot{width:.72rem;height:.72rem;border-radius:50%;background:linear-gradient(135deg,var(--brand-light),var(--brand-dark));box-shadow:0 0 0 4px rgba(63,167,196,.16)}
+.nav-toggle{
+  display:none;background:var(--brand);color:#fff;border:none;border-radius:10px;
+  padding:.5rem .8rem;font-size:.9rem;cursor:pointer
+}
+.nav{display:flex;gap:.2rem;flex-wrap:wrap}
+.nav a{
+  padding:.45rem .8rem;border-radius:999px;color:var(--ink-soft);font-size:.95rem;font-weight:500;
+  transition:background .2s,color .2s
+}
+.nav a:hover,.nav a.is-active{background:var(--accent-soft);color:var(--brand-dark)}
+.nav a:active{background:var(--brand);color:#fff}
+
+/* Hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(1000px 480px at 88% -10%,rgba(63,167,196,.30),transparent 62%),
+    linear-gradient(160deg,var(--brand-dark),#0b3546 62%,#0a2c3a);
+  color:#eaf5f8;
+  padding:4.4rem 0 3.6rem;
+}
+.hero::after{
+  content:"";position:absolute;inset:auto 0 0 0;height:64px;
+  background:linear-gradient(to top,var(--bg),transparent);pointer-events:none
+}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:2.6rem;align-items:center;position:relative;z-index:2}
+.eyebrow{
+  display:inline-block;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;
+  color:#9fd8e6;border:1px solid rgba(159,216,230,.42);border-radius:999px;padding:.28rem .85rem;
+}
+h1{font-size:clamp(1.85rem,4.2vw,2.9rem);line-height:1.28;margin:.95rem 0 .8rem;font-weight:800;letter-spacing:.01em}
+h1 span{color:#ffd7c5}
+.hero p.lead{font-size:1.03rem;color:#cfe6ee;max-width:44em}
+.hero-actions{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.5rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.5rem;border-radius:999px;padding:.72rem 1.5rem;
+  font-weight:600;font-size:.98rem;cursor:pointer;border:1px solid transparent;transition:transform .18s,background .2s,box-shadow .2s
+}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:#d95f36;color:#fff;transform:translateY(-2px);box-shadow:0 10px 22px rgba(232,115,74,.34)}
+.btn-ghost{border-color:rgba(255,255,255,.42);color:#eaf5f8}
+.btn-ghost:hover{background:rgba(255,255,255,.12);color:#fff;transform:translateY(-2px)}
+.hero-facts{display:flex;gap:1.6rem;flex-wrap:wrap;margin-top:2.1rem;padding-top:1.3rem;border-top:1px solid rgba(255,255,255,.14)}
+.hero-facts b{display:block;font-size:1.35rem;color:#fff}
+.hero-facts small{color:#a9cbd6;font-size:.82rem;letter-spacing:.04em}
+.hero-media{border-radius:20px;overflow:hidden;box-shadow:0 26px 60px rgba(0,0,0,.42);border:1px solid rgba(255,255,255,.14)}
+.hero-media img{aspect-ratio:4/3;object-fit:cover;width:100%}
+
+/* Sections */
+section{padding:3.6rem 0}
+.sec-head{max-width:52em;margin-bottom:1.9rem}
+.sec-tag{color:var(--accent);font-weight:700;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;margin:0 0 .35rem}
+h2{font-size:clamp(1.4rem,2.6vw,1.92rem);line-height:1.34;margin:0 0 .7rem;font-weight:800;color:var(--brand-dark)}
+h3{font-size:1.1rem;margin:0 0 .5rem;font-weight:700;color:var(--brand-dark)}
+.sec-head p{margin:0;color:var(--ink-soft)}
+
+/* Info cards */
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.35rem;
+  transition:transform .22s,box-shadow .22s,border-color .22s
+}
+.card:hover,.card:focus-within{transform:translateY(-4px);box-shadow:var(--shadow);border-color:var(--brand-light)}
+.card h3{display:flex;align-items:center;gap:.5rem}
+.icon{
+  width:2.1rem;height:2.1rem;flex:0 0 auto;border-radius:9px;display:grid;place-items:center;
+  background:linear-gradient(135deg,rgba(63,167,196,.2),rgba(31,111,139,.16));color:var(--brand-dark);font-size:1rem
+}
+.card p{margin:.2rem 0 0;color:var(--ink-soft);font-size:.96rem}
+
+/* Movies filter */
+.filters{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin-bottom:1.2rem}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-soft);border-radius:999px;
+  padding:.4rem .95rem;font-size:.9rem;cursor:pointer;transition:all .2s
+}
+.chip:hover{border-color:var(--brand-light);color:var(--brand-dark)}
+.chip.is-active{background:var(--brand);border-color:var(--brand);color:#fff}
+.search-box{display:flex;gap:.5rem;margin-left:auto}
+.search-box input{
+  border:1px solid var(--line);border-radius:999px;padding:.45rem 1rem;font-size:.92rem;min-width:11rem;
+  background:#fff;color:var(--ink)
+}
+.search-box input::placeholder{color:#93a5ae}
+.movie-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.movie{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;
+  transition:transform .22s,box-shadow .22s
+}
+.movie:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.movie img{aspect-ratio:16/10;object-fit:cover;width:100%}
+.movie-body{padding:1.05rem;display:flex;flex-direction:column;flex:1}
+.movie-body h3{font-size:1.02rem;margin-bottom:.3rem}
+.movie-meta{font-size:.82rem;color:#7b8d97;margin-bottom:.55rem;letter-spacing:.02em}
+.movie-body p{font-size:.92rem;color:var(--ink-soft);margin:0 0 .9rem}
+.movie-foot{margin-top:auto;display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}
+.tag{font-size:.74rem;background:rgba(31,111,139,.1);color:var(--brand-dark);border-radius:6px;padding:.16rem .5rem}
+.act-btn{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:.32rem .78rem;font-size:.82rem;
+  color:var(--ink-soft);cursor:pointer;display:inline-flex;align-items:center;gap:.32rem;transition:all .2s
+}
+.act-btn:hover{border-color:var(--brand-light);color:var(--brand-dark)}
+.act-btn.liked{background:#fdeee8;border-color:#f0b39c;color:#c04e22}
+.act-btn.saved{background:rgba(31,111,139,.12);border-color:var(--brand-light);color:var(--brand-dark);font-weight:600}
+.empty{grid-column:1/-1;text-align:center;color:var(--ink-soft);padding:2rem;border:1px dashed var(--line);border-radius:var(--radius)}
+
+/* Split feature */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center}
+.split img{border-radius:16px;box-shadow:var(--shadow);border:1px solid var(--line)}
+.feature-list{list-style:none;padding:0;margin:1.1rem 0 0;display:grid;gap:.62rem}
+.feature-list li{display:flex;gap:.6rem;font-size:.96rem;color:var(--ink-soft)}
+.feature-list li::before{
+  content:"✓";color:#fff;background:var(--brand-light);width:1.25rem;height:1.25rem;flex:0 0 auto;
+  border-radius:50%;display:grid;place-items:center;font-size:.72rem;margin-top:.32rem
+}
+
+/* Stats band */
+.band{background:linear-gradient(120deg,var(--brand-dark),#17596f);color:#e9f4f7}
+.band .grid-3{gap:1rem}
+.band .stat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:var(--radius);padding:1.3rem;text-align:center}
+.band .stat b{display:block;font-size:1.7rem;color:#fff}
+.band .stat span{font-size:.86rem;color:#bcd9e3}
+
+/* Timeline */
+.timeline{position:relative;padding-left:1.5rem;border-left:2px solid var(--line);display:grid;gap:1.4rem}
+.tl-item{position:relative}
+.tl-item::before{
+  content:"";position:absolute;left:-1.86rem;top:.5rem;width:.72rem;height:.72rem;border-radius:50%;
+  background:var(--accent);border:3px solid #fff;box-shadow:0 0 0 2px var(--accent-soft)
+}
+.tl-item time{font-size:.8rem;color:var(--accent);font-weight:700;letter-spacing:.04em}
+.tl-item h3{font-size:1rem;margin:.18rem 0 .3rem}
+.tl-item p{margin:0;font-size:.94rem;color:var(--ink-soft)}
+
+/* FAQ */
+.faq{display:grid;gap:.7rem}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:none;border:none;cursor:pointer;padding:1rem 1.1rem;
+  font-size:.98rem;font-weight:600;color:var(--brand-dark);display:flex;justify-content:space-between;gap:1rem;align-items:center
+}
+.faq-q span{transition:transform .25s;color:var(--accent);font-size:1.1rem;line-height:1}
+.faq-item.open .faq-q span{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease}
+.faq-a p{margin:0;padding:0 1.1rem 1rem;font-size:.94rem;color:var(--ink-soft)}
+
+/* Comments */
+.comment-form{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1.1rem}
+.comment-form input{
+  flex:1 1 14rem;border:1px solid var(--line);border-radius:10px;padding:.6rem .9rem;font-size:.93rem;background:#fff
+}
+.comment-list{display:grid;gap:.8rem}
+.comment{background:#fff;border:1px solid var(--line);border-radius:12px;padding:1rem}
+.comment strong{color:var(--brand-dark);font-size:.93rem}
+.comment p{margin:.3rem 0 0;font-size:.93rem;color:var(--ink-soft)}
+.comment .more{cursor:pointer;color:var(--brand);font-size:.85rem;background:none;border:none;padding:0;margin-top:.35rem}
+
+/* Newsletter / CTA */
+.cta{
+  background:linear-gradient(120deg,#fdf1eb,#f3f9fb);
+  border:1px solid var(--line);border-radius:20px;padding:2.2rem;display:grid;
+  grid-template-columns:1.2fr .8fr;gap:1.8rem;align-items:center
+}
+.cta-form{display:flex;gap:.6rem;flex-wrap:wrap}
+.cta-form input{flex:1 1 12rem;border:1px solid var(--line);border-radius:999px;padding:.65rem 1.1rem;font-size:.93rem;background:#fff}
+.cta-form button{border:none;border-radius:999px;padding:.65rem 1.5rem;background:var(--brand);color:#fff;font-weight:600;cursor:pointer;transition:background .2s}
+.cta-form button:hover{background:var(--brand-dark)}
+
+/* Footer */
+.site-footer{background:#0f2f3c;color:#b9d3dc;padding:2.6rem 0 1.4rem;margin-top:1rem}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.6rem}
+.site-footer h4{color:#fff;font-size:.96rem;margin:0 0 .7rem;font-weight:700}
+.site-footer p{font-size:.9rem;margin:0 0 .5rem}
+.site-footer ul{list-style:none;padding:0;margin:0;display:grid;gap:.42rem}
+.site-footer ul a{color:#b9d3dc;font-size:.9rem}
+.site-footer ul a:hover{color:#ffd7c5}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:1.8rem;padding-top:1rem;font-size:.82rem;color:#8fb0bc;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+
+/* Top button & toast */
+.to-top{
+  position:fixed;right:1.1rem;bottom:1.2rem;width:2.9rem;height:2.9rem;border-radius:50%;
+  background:var(--brand);color:#fff;border:none;cursor:pointer;font-size:1.1rem;
+  box-shadow:0 8px 20px rgba(18,74,94,.3);opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;z-index:70
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{transform:translateY(-3px);background:var(--brand-dark)}
+.toast{
+  position:fixed;left:50%;bottom:1.6rem;transform:translate(-50%,1.4rem);z-index:90;
+  background:#0f2f3c;color:#eaf5f8;padding:.62rem 1.15rem;border-radius:999px;font-size:.9rem;
+  opacity:0;pointer-events:none;transition:opacity .28s,transform .28s;box-shadow:0 10px 26px rgba(0,0,0,.28)
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media(max-width:1024px){
+  .grid-3,.movie-grid{grid-template-columns:repeat(2,1fr)}
+  .hero-grid{grid-template-columns:1fr;gap:1.8rem}
+  .split{grid-template-columns:1fr;gap:1.5rem}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .cta{grid-template-columns:1fr}
+}
+@media(max-width:768px){
+  body{font-size:.97rem}
+  .nav-toggle{display:inline-block}
+  .nav{
+    position:absolute;left:0;right:0;top:100%;flex-direction:column;background:#fff;
+    border-bottom:1px solid var(--line);padding:.5rem .8rem 1rem;gap:.15rem;display:none;box-shadow:var(--shadow)
+  }
+  .nav.open{display:flex}
+  .nav a{padding:.62rem .7rem;border-radius:10px}
+  .hero{padding:3rem 0 2.6rem}
+  .grid-3,.grid-2,.movie-grid{grid-template-columns:1fr}
+  .search-box{margin-left:0;width:100%}
+  .search-box input{flex:1;min-width:0}
+  .hero-facts{gap:1.1rem}
+  .footer-grid{grid-template-columns:1fr}
+  section{padding:2.6rem 0}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="准点影院首页"><span class="dot" aria-hidden="true"></span>准点影院</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">菜单</button>
+    <nav class="nav" id="mainNav" aria-label="主导航">
+      <a href="#brand" class="is-active">品牌介绍</a>
+      <a href="#movies">影讯排片</a>
+      <a href="#service">观影服务</a>
+      <a href="#news">动态资讯</a>
+      <a href="#faq">常见问题</a>
+      <a href="#talk">观众留言</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">准点开场 · 准时观影</span>
+        <h1>准点影院，让每一场光影<span>准点</span>抵达</h1>
+        <p class="lead">从取票入场到灯光渐暗，准点影院以稳定可靠的放映节奏、清晰明了的排片信息与顺畅的在线选座体验，为城市观众提供可预期、不将就的观影时光。这里既是影讯查询入口，也是了解准点影院特色服务的一站式窗口。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#movies">查看今日排片</a>
+          <a class="btn btn-ghost" href="#service">了解观影服务</a>
+        </div>
+        <div class="hero-facts">
+          <div><b>12</b><small>在营影厅</small></div>
+          <div><b>2.4K</b><small>激光巨幕分辨率</small></div>
+          <div><b>98.6%</b><small>准点开场率</small></div>
+          <div><b>21:30</b><small>末场开映时间</small></div>
+        </div>
+      </div>
+      <div class="hero-media">
+        <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1200&q=70" alt="准点影院影厅内部阶梯座椅与银幕，观众等待准点开场" loading="eager" width="1200" height="900">
+      </div>
+    </div>
+  </section>
+
+  <section id="brand">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-tag">Brand · 品牌介绍</p>
+        <h2>关于准点影院：把“准时”做成一种观影标准</h2>
+        <p>准点影院坚持“开场时间不打折、放映质量不打折、服务体验不打折”的三条底线，把排片、检票、开场、散场串联成可预期的时间链条，让观众在踏入影厅之前就知道自己将得到怎样的两小时。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <h3><span class="icon" aria-hidden="true">⏱</span>准时开场机制</h3>
+          <p>准点影院每场影片设置独立倒计时，广告与预告片长度严格控制在规划窗口内，检票闸机提前开启，确保观众在开场前完成入场与落座，减少等待与奔波。</p>
+        </article>
+        <article class="card">
+          <h3><span class="icon" aria-hidden="true">🎞</span>稳定的放映品质</h3>
+          <p>全厅采用统一校准的放映与音响设备，每日开场前后进行亮度、色温、声道检查。准点影院的排片表与设备状态同步更新，避免临时换厅与临时调整带来的困扰。</p>
+        </article>
+        <article class="card">
+          <h3><span class="icon" aria-hidden="true">🪑</span>适配久坐的座椅</h3>
+          <p>阶梯式排布搭配加宽座距，前排视线不遮挡，后排视野更开阔。准点影院在座椅高度、靠背倾角与扶手高度上做了统一设计，适配不同身高的观众长时间观影。</p>
+        </article>
+        <article class="card">
+          <h3><span class="icon" aria-hidden="true">🎟</span>清晰透明的票价</h3>
+          <p>准点影院票面构成一目了然，服务费、卡券抵扣与会员折扣在结算页逐项列明，选座与下单前后价格一致，不出现临时加价与隐性收费。</p>
+        </article>
+        <article class="card">
+          <h3><span class="icon" aria-hidden="true">📌</span>易于查询的排片</h3>
+          <p>支持按日期、影厅类型与影片类型筛选，实时展示余座与开场时间。家长场、原声场、巨幕场均有明确标注，观众可据此提前规划出行与入场节奏。</p>
+        </article>
+        <article class="card">
+          <h3><span class="icon" aria-hidden="true">🧾</span>顺畅的售后处理</h3>
+          <p>改签、退票、遗失物品登记均可在服务台一站式办理，处理进度可查询。准点影院对晚点、换厅等异常情况提供清晰补偿说明，让观影计划保持稳定。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="movies">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-tag">Now Showing · 影讯排片</p>
+        <h2>今日准点影院影讯与排片速览</h2>
+        <p>以下为当日重点场次，可按类型筛选或直接搜索影片名称。排片信息每日清晨更新，节假日与首映日场次会相应加密，建议提前完成在线选座。</p>
+      </div>
+
+      <div class="filters" role="group" aria-label="影片筛选">
+        <button class="chip is-active" data-filter="all">全部</button>
+        <button class="chip" data-filter="剧情">剧情</button>
+        <button class="chip" data-filter="科幻">科幻</button>
+        <button class="chip" data-filter="动画">动画</button>
+        <button class="chip" data-filter="悬疑">悬疑</button>
+        <div class="search-box">
+          <input id="movieSearch" type="search" placeholder="搜索影片或影厅…" aria-label="搜索影片或影厅">
+        </div>
+      </div>
+
+      <div class="movie-grid" id="movieGrid">
+        <article class="movie" data-type="剧情" data-name="长夜将明">
+          <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=900&q=70" alt="长夜将明剧照，夜间街道上行走的人物剪影" loading="lazy" width="900" height="560">
+          <div class="movie-body">
+            <h3>长夜将明</h3>
+            <p class="movie-meta">剧情 · 118分钟 · 2号厅 19:20 准点开场</p>
+            <p>以小城夜晚为背景的群像故事，讲述三位陌生人在同一夜里彼此改变。准点影院安排原声字幕场，适合偏好细腻叙事的观众。</p>
+            <div class="movie-foot">
+              <span class="tag">原声字幕</span>
+              <button class="act-btn like" data-like="142">👍 <span>142</span></button>
+              <button class="act-btn save" data-save>☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="movie" data-type="科幻" data-name="轨道回声">
+          <img src="https://images.unsplash.com/photo-1446776877081-d282a0f896e2?auto=format&fit=crop&w=900&q=70" alt="轨道回声剧照，太空视角下的地球弧线与轨道空间站" loading="lazy" width="900" height="560">
+          <div class="movie-body">
+            <h3>轨道回声</h3>
+            <p class="movie-meta">科幻 · 134分钟 · 巨幕厅 20:00 准点开场</p>
+            <p>近未来轨道空间站应急救援题材，巨幕版本呈现更宽广的宇宙视野。准点影院为巨幕场配置独立音响校准，低频层次清晰。</p>
+            <div class="movie-foot">
+              <span class="tag">巨幕</span>
+              <button class="act-btn like" data-like="236">👍 <span>236</span></button>
+              <button class="act-btn save" data-save>☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="movie" data-type="动画" data-name="云上的小邮差">
+          <img src="https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=900&q=70" alt="云上的小邮差剧照，卡通风格的云端小屋与飞行热气球的想象画面" loading="lazy" width="900" height="560">
+          <div class="movie-body">
+            <h3>云上的小邮差</h3>
+            <p class="movie-meta">动画 · 92分钟 · 5号厅 15:10 准点开场</p>
+            <p>色彩明亮的原创动画，讲述小邮差在云层之间送信的经历。准点影院建议家长带孩子提前十分钟入场，避免错过开场段落。</p>
+            <div class="movie-foot">
+              <span class="tag">亲子</span>
+              <button class="act-btn like" data-like="97">👍 <span>97</span></button>
+              <button class="act-btn save" data-save>☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="movie" data-type="悬疑" data-name="第七排十二座">
+          <img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=900&q=70" alt="第七排十二座剧照，昏暗影院内一束放映机光束投向银幕" loading="lazy" width="900" height="560">
+          <div class="movie-body">
+            <h3>第七排十二座</h3>
+            <p class="movie-meta">悬疑 · 106分钟 · 7号厅 21:30 准点开场</p>
+            <p>发生在老影院的推理故事，线索全部藏在一场放映之中。准点影院保留末场排期，适合下班后安排一场安静的推理之夜。</p>
+            <div class="movie-foot">
+              <span class="tag">末场</span>
+              <button class="act-btn like" data-like="188">👍 <span>188</span></button>
+              <button class="act-btn save" data-save>☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="movie" data-type="剧情" data-name="南方手艺人">
+          <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=900&q=70" alt="南方手艺人剧照，老式放映设备与胶片卷盘的近景" loading="lazy" width="900" height="560">
+          <div class="movie-body">
+            <h3>南方手艺人</h3>
+            <p class="movie-meta">剧情 · 101分钟 · 3号厅 14:00 准点开场</p>
+            <p>关于传统手艺传承的纪录式剧情片，画面质感克制。准点影院为工作日下午场安排相对宽松的检票节奏，方便中老年观众从容入场。</p>
+            <div class="movie-foot">
+              <span class="tag">下午场</span>
+              <button class="act-btn like" data-like="74">👍 <span>74</span></button>
+              <button class="act-btn save" data-save>☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="movie" data-type="科幻" data-name="信号之外">
+          <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=900&q=70" alt="信号之外剧照，城市天际线上的霓虹光带与通信塔" loading="lazy" width="900" height="560">
+          <div class="movie-body">
+            <h3>信号之外</h3>
+            <p class="movie-meta">科幻 · 122分钟 · 9号厅 17:40 准点开场</p>
+            <p>围绕城市通信网络展开的近未来故事，节奏紧凑。准点影院提示该场次片尾设有附加片段，建议散场后稍作停留。</p>
+            <div class="movie-foot">
+              <span class="tag">彩蛋</span>
+              <button class="act-btn like" data-like="163">👍 <span>163</span></button>
+              <button class="act-btn save" data-save>☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="empty" id="emptyTip" hidden>没有找到匹配的影片，换个关键词或选择其他类型再试试。</p>
+    </div>
+  </section>
+
+  <section id="service">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-tag">Service · 观影服务</p>
+        <h2>准点影院观影服务全流程</h2>
+        <p>从线上选座到散场离厅，准点影院把每个环节的时间点与责任人明确下来。观众不需要猜测排队时长，也不必为临时调整而反复确认。</p>
+      </div>
+      <div class="split">
+        <div>
+          <h3>在线选座与取票动线</h3>
+          <p>购票页面实时同步余座，座位图上灰色为已售、白色为可选，中间过道与无障碍座位均有标注。完成支付后生成取票码，观众可在自助机扫码取票，也可以在检票口直接刷码入场，平均取票用时控制在四十秒以内。</p>
+          <p>准点影院在检票口设置开场倒计时屏，显示本场影片名称与剩余入场时间。观众落座后，影厅灯光会在开场前九十秒提示渐暗，帮助注意力回到银幕。</p>
+          <ul class="feature-list">
+            <li>自助取票机与人工服务台并行，高峰期分流更顺畅</li>
+            <li>支持按日期、影厅与类型筛选，快速找到合适场次</li>
+            <li>无障碍座位、家庭座位与过道座位可优先勾选</li>
+            <li>开场前十五分钟开放影厅入场，避免走廊拥堵</li>
+          </ul>
+        </div>
+        <div>
+          <img src="https://images.unsplash.com/photo-1513106580091-1d82408b8cd6?auto=format&fit=crop&w=1000&q=70" alt="准点影院自助取票机与检票口的明亮大厅" loading="lazy" width="1000" height="700">
+        </div>
+      </div>
+
+      <div class="grid-3" style="margin-top:2rem">
+        <article class="card">
+          <h3><span class="icon" aria-hidden="true">🍿</span>观影小食区</h3>
+          <p>准点影院小食区与检票口保持合理间距，取餐与入场互不干扰。饮品采用带盖杯型，爆米花提供小、中、大三种规格，散场前区域完成清洁。</p>
+        </article>
+        <article class="card">
+          <h3><span class="icon" aria-hidden="true">🅿</span>停车与到达提示</h3>
+          <p>影院联动周边停车区域，购票页展示步行路线与预估时间。建议晚间场观众预留到达余量，准点影院会在开场前半小时通过页面提示高峰期入场情况。</p>
+        </article>
+        <article class="card">
+          <h3><span class="icon" aria-hidden="true">👤</span>遗失物与纠纷处理</h3>
+          <p>厅内拾获物品统一登记，观众可凭票根信息核验领取。对放映故障、换厅等情况，准点影院按场次实际情况提供改签或补偿，处理结果当场告知。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="grid-3">
+        <div class="stat"><b>98.6%</b><span>准点开场率（近90天）</span></div>
+        <div class="stat"><b>4.8 / 5</b><span>观众满意度评分</span></div>
+        <div class="stat"><b>40秒</b><span>自助取票平均用时</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="news">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-tag">News · 动态资讯</p>
+        <h2>准点影院近期动态与影讯更新</h2>
+        <p>影厅维护、排片调整与会员活动均在此同步，帮助观众在出行前掌握最新安排。</p>
+      </div>
+      <div class="grid-2">
+        <div class="timeline">
+          <article class="tl-item">
+            <time datetime="2026-12-02">2026年12月2日</time>
+            <h3>巨幕厅音响校准完成</h3>
+            <p>准点影院巨幕厅完成年度声场校准，低频与环绕声道重新标定。校准后首场《轨道回声》按原定时间准点开场，观众可在选座页查看巨幕场次。</p>
+          </article>
+          <article class="tl-item">
+            <time datetime="2026-11-28">2026年11月28日</time>
+            <h3>周末排片加密说明</h3>
+            <p>为应对周末客流，准点影院增加晚间场次密度，巨幕厅与7号厅延长开放时间。排片表于每日清晨更新，建议提前完成在线选座以免座位受限。</p>
+          </article>
+          <article class="tl-item">
+            <time datetime="2026-11-20">2026年11月20日</time>
+            <h3>会员积分规则调整</h3>
+            <p>准点影院会员积分兑换券适用范围扩大，覆盖工作日白天场次。积分与卡券可叠加使用，结算页会逐项展示抵扣明细。</p>
+          </article>
+          <article class="tl-item">
+            <time datetime="2026-11-12">2026年11月12日</time>
+            <h3>亲子场次引导优化</h3>
+            <p>亲子场次检票口增设身高提示与安全须知，影厅内提前调整照明亮度。准点影院建议家长提前十五分钟到达，配合工作人员完成入场引导。</p>
+          </article>
+        </div>
+        <div>
+          <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1000&q=70" alt="准点影院工作人员在影厅门口核对场次与开场时间" loading="lazy" width="1000" height="640" style="border-radius:16px;border:1px solid var(--line);box-shadow:var(--shadow)">
+          <div class="card" style="margin-top:1.2rem">
+            <h3><span class="icon" aria-hidden="true">📣</span>影讯订阅</h3>
+            <p>订阅后，准点影院会在排片更新、开场时间调整与会员活动上线时发出提示。您也可以在下方提交邮箱，接收每周一次的排片简报。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-tag">FAQ · 常见问题</p>
+        <h2>关于准点影院观影的常见问题</h2>
+        <p>整理观众最常咨询的场次、选座与服务问题，点击即可展开查看说明。</p>
+      </div>
+      <div class="faq" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">准点影院的开场时间准确到什么程度？<span aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>准点影院以排片表标注时间为准，广告与预告片时长控制在规划窗口内。若遇设备检查等特殊情况，服务台会提前在场次入口与购票页同步提示，避免观众久等。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">如何选择视野更好的座位？<span aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>准点影院各厅均为阶梯排布，中后排中部区域视野均衡。巨幕场次建议选择距离银幕约三分之二处，动画与亲子场次可适当选择中前区，方便孩子观看。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">开场后还能入场吗？<span aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>可以。为保证厅内观众观感，准点影院会在开场后安排工作人员分批引导入场，并开启低位地灯。为减少打扰，建议尽量在开场前完成入场。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">改签和退票如何办理？<span aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>未取票场次可在开场前按购票平台规则申请改签或退票，已取票场次请前往服务台办理。准点影院对换厅、场次调整等情况提供明确说明，处理结果当场确认。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">影厅内提供哪些便利设施？<span aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>各厅配备加宽座椅、扶手杯架与置物区，常用通道保持畅通。准点影院在厅外设置饮水与洗手设施，散场后按场次顺序引导观众离场，避免通道拥堵。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="talk">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-tag">Talk · 观众留言</p>
+        <h2>观众对准点影院的观影反馈</h2>
+        <p>留言将在页面上即时显示，长留言可展开阅读。欢迎分享您在准点影院的实际体验。</p>
+      </div>
+      <form class="comment-form" id="commentForm">
+        <input type="text" id="commentName" placeholder="您的昵称" maxlength="20" aria-label="昵称" required>
+        <input type="text" id="commentText" placeholder="写下您的观影感受…" maxlength="120" aria-label="留言内容" required>
+        <button class="btn btn-primary" type="submit" style="padding:.6rem 1.4rem">发布留言</button>
+      </form>
+      <div class="comment-list" id="commentList">
+        <article class="comment">
+          <strong>晚风</strong>
+          <p>第一次来准点影院是周三下午场，检票快、开场准，座椅间距也舒服。看完《南方手艺人》走出影厅时天还没黑，节奏刚好。</p>
+        </article>
+        <article class="comment">
+          <strong>小满</strong>
+          <p>巨幕厅看《轨道回声》体验很好，音响层次清楚，开场时间一分不差。取票机不用排队，整体动线合理，下次还会选择准点影院。</p>
+          <button class="more" data-more>展开全文</button>
+        </article>
+        <article class="comment">
+          <strong>阿澈</strong>
+          <p>周末带孩子看动画，工作人员提前提示入场，厅内灯光也做了调整，细节到位。排片查询页分类清晰，选场次很方便。</p>
+        </article>
+      </div>
+      <div class="cta" style="margin-top:2.2rem">
+        <div>
+          <h2 style="font-size:1.5rem">订阅准点影院影讯简报</h2>
+          <p style="color:var(--ink-soft);margin:.3rem 0 0">每周一次，汇总新上影片、加开场次与会员权益，随时可退订。</p>
+        </div>
+        <form class="cta-form" id="subForm">
+          <input type="email" id="subEmail" placeholder="输入邮箱地址" aria-label="邮箱地址" required>
+          <button type="submit">立即订阅</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>准点影院</h4>
+        <p>以准时开场为标准的城市影院品牌，提供影讯查询、在线选座、会员权益与观影服务。</p>
+        <p>服务时间：每日 09:30 — 23:30</p>
+      </div>
+      <div>
+        <h4>快速导航</h4>
+        <ul>
+          <li><a href="#brand">品牌介绍</a></li>
+          <li><a href="#movies">影讯排片</a></li>
+          <li><a href="#service">观影服务</a></li>
+          <li><a href="#news">动态资讯</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>观众帮助</h4>
+        <ul>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#talk">观众留言</a></li>
+          <li><a href="#service">取票与入场</a></li>
+          <li><a href="#service">改签与退票</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>联系我们</h4>
+        <ul>
+          <li>客服电话：400-000-0000</li>
+          <li>邮箱：service@zhundian-movie.example</li>
+          <li>地址：城市中心影城广场 3 层</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 准点影院 版权所有</span>
+      <span>准点开场 · 准时观影 · 舒心散场</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  var navLinks = mainNav ? Array.prototype.slice.call(mainNav.querySelectorAll('a')) : [];
+
+  if(navToggle && mainNav){
+    navToggle.addEventListener('click', function(){
+      var open = mainNav.classList.toggle('open');
+      navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    navLinks.forEach(function(a){
+      a.addEventListener('click', function(){
+        mainNav.classList.remove('open');
+        navToggle.setAttribute('aria-expanded','false');
+        navLinks.forEach(function(x){ x.classList.remove('is-active'); });
+        a.classList.add('is-active');
+      });
+    });
+  }
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    if(!toast) return;
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 影片筛选与搜索 */
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var searchInput = document.getElementById('movieSearch');
+  var movies = Array.prototype.slice.call(document.querySelectorAll('#movieGrid .movie'));
+  var emptyTip = document.getElementById('emptyTip');
+  var currentType = 'all';
+
+  function applyFilter(){
+    var q = searchInput ? searchInput.value.trim().toLowerCase() : '';
+    var shown = 0;
+    movies.forEach(function(m){
+      var type = (m.getAttribute('data-type') || '').trim();
+      var name = (m.getAttribute('data-name') || '').toLowerCase();
+      var text = m.textContent.toLowerCase();
+      var typeOk = (currentType === 'all') || (type === currentType);
+      var qOk = !q || name.indexOf(q) > -1 || text.indexOf(q) > -1;
+      var visible = typeOk && qOk;
+      m.style.display = visible ? '' : 'none';
+      if(visible) shown++;
+    });
+    if(emptyTip) emptyTip.hidden = shown !== 0;
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('is-active'); });
+      chip.classList.add('is-active');
+      currentType = chip.getAttribute('data-filter') || 'all';
+      applyFilter();
+    });
+  });
+  if(searchInput){
+    searchInput.addEventListener('input', applyFilter);
+  }
+
+  /* 点赞与收藏 */
+  document.addEventListener('click', function(e){
+    var likeBtn = e.target.closest ? e.target.closest('.like') : null;
+    if(likeBtn){
+      var base = parseInt(likeBtn.getAttribute('data-like'), 10) || 0;
+      var isLiked = likeBtn.classList.toggle('liked');
+      var num = base + (isLiked ? 1 : 0);
+      var span = likeBtn.querySelector('span');
+      if(span) span.textContent = num;
+      showToast(isLiked ? '已为这部影片点赞' : '已取消点赞');
+      return;
+    }
+    var saveBtn = e.target.closest ? e.target.closest('.save') : null;
+    if(saveBtn){
+      var saved = saveBtn.classList.toggle('saved');
+      saveBtn.textContent = saved ? '★ 已收藏' : '☆ 收藏';
+      showToast(saved ? '已加入收藏，可在个人中心查看' : '已取消收藏');
+      return;
+    }
+    var moreBtn = e.target.closest ? e.target.closest('[data-more]') : null;
+    if(moreBtn){
+      var p = moreBtn.previousElementSibling;
+      if(p){
+        if(moreBtn.getAttribute('data-open') === '1'){
+          p.style.display = '';
+          p.textContent = p.getAttribute('data-short') || p.textContent;
+          moreBtn.textContent = '展开全文';
+          moreBtn.setAttribute('data-open','0');
+        } else {
+          p.setAttribute('data-short', p.textContent);
+          p.textContent = p.textContent + ' 另外要补充的是，准点影院的晚场灯光渐暗提示很柔和，散场引导也顺畅，离厅时几乎没有滞留。';
+          moreBtn.textContent = '收起全文';
+          moreBtn.setAttribute('data-open','1');
+        }
+      }
+      return;
+    }
+  });
+
+  /* FAQ 展开折叠 */
+  Array.prototype.slice.call(document.querySelectorAll('.faq-q')).forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var item = btn.parentElement;
+      var panel = item.querySelector('.faq-a');
+      var isOpen = item.classList.toggle('open');
+      btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      if(panel){
+        panel.style.maxHeight = isOpen ? (panel.scrollHeight + 24) + 'px' : '0px';
+      }
+    });
+  });
+
+  /* 留言发布 */
+  var commentForm = document.getElementById('commentForm');
+  var commentList = document.getElementById('commentList');
+  if(commentForm && commentList){
+    commentForm.addEventListener('submit', function(e){
+      e.preventDefault();
+      var nameEl = document.getElementById('commentName');
+      var textEl = document.getElementById('commentText');
+      var name = nameEl.value.trim();
+      var text = textEl.value.trim();
+      if(!name || !text){ showToast('请填写昵称与留言内容'); return; }
+      var article = document.createElement('article');
+      article.className = 'comment';
+      var strong = document.createElement('strong');
+      strong.textContent = name;
+      var p = document.createElement('p');
+      p.textContent = text;
+      article.appendChild(strong);
+      article.appendChild(p);
+      commentList.insertBefore(article, commentList.firstChild);
+      nameEl.value = '';
+      textEl.value = '';
+      showToast('留言已发布');
+    });
+  }
+
+  /* 订阅表单 */
+  var subForm = document.getElementById('subForm');
+  if(subForm){
+    subForm.addEventListener('submit', function(e){
+      e.preventDefault();
+      var email = document.getElementById('subEmail');
+      if(email && email.value.trim()){
+        showToast('订阅成功，影讯简报将发送至您的邮箱');
+        email.value = '';
+      }
+    });
+  }
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(!toTop) return;
+    if(window.scrollY > 520){ toTop.classList.add('show'); }
+    else { toTop.classList.remove('show'); }
+  }, {passive:true});
+  if(toTop){
+    toTop.addEventListener('click', function(){
+      window.scrollTo({top:0, behavior:'smooth'});
+    });
+  }
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MovieTheater",
+  "name": "准点影院",
+  "description": "准点影院是以准时开场为标准的城市影院品牌，提供影讯查询、在线选座、会员权益与观影服务。",
+  "url": "https://www.zhundian-movie.example/",
+  "telephone": "400-000-0000",
+  "openingHours": "Mo-Su 09:30-23:30",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "影城广场3层",
+    "addressCountry": "CN"
+  },
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "4.8",
+    "bestRating": "5",
+    "ratingCount": "1268"
+  }
+}
+</script>
+</body>
+</html>
